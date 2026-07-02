@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #000000;
+    /* Revolut uses black as primary */
+    --primary-hover: #1a1a1a;
+    --bg-main: #ffffff;
+    /* Pure white background */
+    --sidebar-bg: #ffffff;
+    --card-bg: #f4f4f6;
+    /* Light gray for cards/containers */
+    --text-main: #191c1f;
+    --text-muted: #7c828a;
+    --border-color: #e4e6e8;
+    --success: #00bf71;
+    --danger: #ff3b30;
+    --warning: #ffcc00;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Sidebar */
+#sidebar-controls {
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-muted) !important;
+    border-radius: 100px !important;
+    /* Pill shape like Revolut tabs */
+    padding: 10px 20px !important;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.nav-link.active {
+    background-color: #f4f4f6 !important;
+    color: var(--text-main) !important;
+    font-weight: 600;
+}
+
+.nav-link:hover:not(.active) {
+    background-color: #f8f9fa;
+    color: var(--text-main) !important;
+}
+
+/* Card Styling (Revolut style: flat light gray background, no borders) */
+.card {
+    border: none !important;
+    border-radius: 16px !important;
+    background-color: #f4f4f6 !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card.shadow-sm {
+    box-shadow: none !important;
+}
+
+.kpi-interactive-card {
+    box-shadow: none !important;
+    background-color: #f4f4f6 !important;
+}
+
+.card:hover {
+    background-color: #eaebef !important;
+    /* Subtle hover darken */
+    transform: none !important;
+}
+
+/* Inputs (Revolut uses pill shapes with light gray bg) */
+.form-control,
+.form-select {
+    border-radius: 12px !important; /* Moins prononcé */
+    border: 1px solid transparent !important;
+    background-color: #f4f4f6 !important;
+    padding: 0.6rem 1.2rem !important;
+    font-size: 0.9rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #ffffff !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Buttons (Revolut uses pill shapes) */
+.btn-primary {
+    background-color: var(--primary) !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 10px 24px !important;
+    border-radius: 100px !important;
+    /* Pill shape */
+    color: #ffffff !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover) !important;
+}
+
+.btn-outline-primary {
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+    font-weight: 600 !important;
+    border-radius: 100px !important;
+    padding: 10px 24px !important;
+    background-color: transparent !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: #f4f4f6 !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Ag-Grid Customization (Clean Revolut style) */
+.ag-theme-balham {
+    --ag-border-color: #e4e6e8;
+    --ag-header-background-color: #ffffff;
+    --ag-odd-row-background-color: #f4f4f6;
+    --ag-background-color: #f4f4f6;
+    --ag-font-family: 'Inter', sans-serif;
+    border-radius: 16px !important;
+    overflow: hidden;
+    border: 1px solid #e4e6e8 !important;
+}
+
+.ag-header-cell-label {
+    font-weight: 600 !important;
+    color: var(--text-main) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+:-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom Transparent AgGrid Theme to mimic premium HTML tables */
+.ag-theme-alpine.ag-grid-transparent {
+    --ag-border-color: transparent !important;
+    --ag-row-border-color: #f1f5f9 !important;
+    --ag-header-background-color: transparent !important;
+    --ag-odd-row-background-color: transparent !important;
+    --ag-background-color: transparent !important;
+    --ag-font-family: 'Inter', sans-serif !important;
+    --ag-font-size: 13px !important;
+    --ag-header-foreground-color: #64748b !important;
+    --ag-data-color: #1e293b !important;
+    --ag-cell-horizontal-padding: 12px !important;
+    --ag-grid-size: 8px !important;
+}
+
+.ag-theme-alpine.ag-grid-transparent .ag-root-wrapper {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ag-theme-alpine.ag-grid-transparent .ag-header-cell-label {
+    font-weight: 700 !important;
+}
+
+.ag-theme-alpine.ag-grid-transparent .ag-header {
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.ag-theme-alpine.ag-grid-transparent .ag-row {
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.ptf-news-calendar {
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+
+.ptf-news-calendar th {
+    font-size: 10px;
+    font-weight: 700;
+    padding-bottom: 6px;
+}
+
+.ptf-news-calendar-day,
+.ptf-news-calendar-empty {
+    width: 14.28%;
+    height: 72px;
+    vertical-align: top;
+    border: 1px solid #e4e6e8;
+    border-radius: 8px;
+    padding: 6px;
+    background: #ffffff;
+}
+
+.ptf-news-calendar-empty {
+    background: #f8f9fa;
+}
+
+.ptf-news-calendar-today {
+    border-color: #191c1f;
+    background: #fff7d6;
+    box-shadow: inset 0 0 0 1px #191c1f;
+}
+
+.ptf-news-calendar-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ptf-news-calendar-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ptf-news-calendar-chip {
+    display: block;
+    max-width: 100%;
+    margin-bottom: 2px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    background: #f4f4f6;
+    color: #191c1f;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
